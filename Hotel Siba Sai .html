@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Style Hotel | Grand Vista</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --primary:#E53935;     
+    --primary-dark:#B71C1C;
+    --text:#222;
+    --muted:#666;
+    --card:#ffffff;
+    --bg:#f7f7f9;
+    --shadow:0 15px 35px rgba(0,0,0,.15);
+    --radius:18px;
+  }
+
+  *{box-sizing:border-box}
+  html,body{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,Helvetica,sans-serif;
+    color:var(--text);
+    background:var(--bg);
+  }
+
+ 
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:#fff;
+    box-shadow:0 6px 18px rgba(0,0,0,.08);
+  }
+  .nav .wrap{
+    max-width:1200px; margin:auto; display:flex; align-items:center; gap:20px;
+    padding:14px 18px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; text-decoration:none;
+  }
+  .brand-badge{
+    width:38px; height:38px; border-radius:12px; background:var(--primary);
+    display:grid; place-items:center; color:#fff; font-weight:800;
+    box-shadow:var(--shadow);
+  }
+  .brand h1{font-size:1.1rem; margin:0; letter-spacing:.5px}
+  .navlinks{margin-left:auto; display:flex; gap:18px; flex-wrap:wrap}
+  .navlinks a{
+    color:var(--text); text-decoration:none; font-weight:600; font-size:.95rem; opacity:.85
+  }
+  .navlinks a:hover{color:var(--primary)}
+
+
+  .hero{
+    position:relative; min-height:78vh; display:grid; place-items:center;
+    color:#fff; text-align:center; overflow:hidden;
+    background:
+      linear-gradient( rgba(0,0,0,.55), rgba(0,0,0,.55) ),
+      url('https://images.unsplash.com/photo-1505691723518-36a5ac3b2bb3?auto=format&fit=crop&w=1800&q=80')
+      center/cover no-repeat;
+  }
+  .hero .content{padding:90px 16px 120px}
+  .hero h2{font-size:clamp(2rem,4vw,3.25rem); margin:0 0 10px; font-weight:700}
+  .hero p{margin:0 0 26px; opacity:.95}
+  .cta{
+    display:inline-block; padding:14px 22px; border-radius:12px;
+    background:#fff; color:var(--primary); text-decoration:none; font-weight:700;
+    box-shadow:var(--shadow); transition:transform .15s ease;
+  }
+  .cta:hover{transform:translateY(-2px)}
+
+
+  .section{max-width:1200px; margin:auto; padding:56px 18px}
+  .section h3{margin:0 0 22px; font-size:1.8rem}
+  .muted{color:var(--muted)}
+
+  
+  .rooms{
+    display:grid; grid-template-columns:repeat(12,1fr); gap:22px;
+  }
+  .room{
+    grid-column:span 4; min-width:0; background:var(--card); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform .15s ease;
+  }
+  .room:hover{transform:translateY(-4px)}
+  .room img{width:100%; height:200px; object-fit:cover}
+  .room .pad{padding:16px}
+  .room h4{margin:2px 0 8px}
+  .price{font-weight:700; color:var(--primary)}
+  .tag{display:inline-block; background:#ffe7e7; color:var(--primary); font-weight:700;
+       padding:4px 10px; border-radius:999px; font-size:.78rem; margin-right:6px}
+  .btn{
+    border:none; outline:none; cursor:pointer;
+    background:var(--primary); color:#fff; font-weight:700;
+    padding:12px 16px; border-radius:12px; width:100%;
+    transition:background .15s ease, transform .12s ease;
+  }
+  .btn:hover{background:var(--primary-dark); transform:translateY(-1px)}
+
+  .amenities{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px;
+  }
+  .feature{
+    background:#fff; border-radius:16px; padding:18px; box-shadow:var(--shadow);
+  }
+
+  
+  .split{
+    display:grid; grid-template-columns:1.2fr .8fr; gap:24px; align-items:center;
+  }
+  .reception-img{
+    width:100%; border-radius:20px; box-shadow:var(--shadow);
+    aspect-ratio:16/10; object-fit:cover;
+  }
+  .card{
+    background:#fff; border-radius:20px; box-shadow:var(--shadow); padding:22px;
+  }
+
+  
+  .booking-wrap{
+    display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;
+  }
+
+  .booking-card{
+    background:#fff; border-radius:22px; box-shadow:var(--shadow);
+    padding:22px; position:sticky; top:90px;
+  }
+  .booking-card h4{margin-top:0}
+  label{display:block; font-weight:600; margin:12px 0 6px}
+  input,select,textarea{
+    width:100%; padding:12px 12px; border:1px solid #e5e7eb; border-radius:12px;
+    font:inherit; background:#fff;
+  }
+  .inline-2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+
+  
+  .book-list .item{
+    background:#fff; border-radius:16px; padding:14px 16px; box-shadow:var(--shadow); margin-bottom:12px;
+    display:flex; justify-content:space-between; gap:10px; align-items:center;
+  }
+  .item small{color:var(--muted)}
+  .pill{display:inline-block; padding:4px 10px; border-radius:999px; background:#f1f5f9; font-size:.78rem}
+
+
+  .footer{
+    background:#111; color:#bbb; padding:40px 18px; margin-top:60px;
+  }
+  .footer .wrap{max-width:1200px; margin:auto; display:grid; gap:18px;
+    grid-template-columns:2fr 1fr 1fr;}
+  .footer a{color:#ddd; text-decoration:none}
+  .copy{text-align:center; color:#888; margin-top:18px; font-size:.9rem}
+
+ 
+  @media (max-width:1024px){
+    .room{grid-column:span 6}
+    .split{grid-template-columns:1fr}
+    .booking-wrap{grid-template-columns:1fr}
+    .booking-card{position:static}
+  }
+  @media (max-width:640px){
+    .room{grid-column:span 12}
+    .inline-2{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+
+<nav class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home" aria-label="Grand Vista Home">
+      <div class="brand-badge">HSS</div>
+      <h1>HOTEL SIBA SAI</h1>
+    </a>
+    <div class="navlinks">
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#reception">Reception</a>
+      <a href="#booking">Book</a>
+      <a href="#mybookings">My Bookings</a>
+    </div>
+  </div>
+</nav>
+
+
+<header id="home" class="hero">
+  <div class="content">
+    <h2>Experience Comfort Like Never Before</h2>
+    <p class="muted" style="color:#fff;opacity:.9;">Premium stays • Smart prices • 24×7 support</p>
+    <a class="cta" href="#booking">Book Your Stay</a>
+  </div>
+</header>
+
+
+<section id="rooms" class="section">
+  <h3>Featured Rooms</h3>
+  <p class="muted">Choose from hand-picked rooms designed for business, family and leisure.</p>
+
+  <div class="rooms">
+   
+    <article class="room" data-room="Deluxe King" data-price="3499">
+      <img src="https://images.unsplash.com/photo-1554995207-c18c203602cb?auto=format&fit=crop&w=1200&q=80" alt="Deluxe King Room">
+      <div class="pad">
+        <span class="tag">Breakfast Included</span>
+        <h4>Deluxe King</h4>
+        <p class="muted">Spacious room with city view, king bed, high-speed Wi-Fi.</p>
+        <p><span class="price">₹1,499</span> / night</p>
+        <button class="btn book-now">Book this room</button>
+      </div>
+    </article>
+
+    
+    <article class="room" data-room="Premium Suite" data-price="5499">
+      <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=1200&q=80" alt="Premium Suite">
+      <div class="pad">
+        <span class="tag">Free Cancellation</span>
+        <h4>Premium Suite</h4>
+        <p class="muted">Separate living area, smart TV, minibar and balcony view.</p>
+        <p><span class="price">₹2,499</span> / night</p>
+        <button class="btn book-now">Book this room</button>
+      </div>
+    </article>
+
+    <article class="room" data-room="Family Twin" data-price="3999">
+      <img src="https://images.unsplash.com/photo-1527030280862-64139fba04ca?auto=format&fit=crop&w=1200&q=80" alt="Family Twin">
+      <div class="pad">
+        <span class="tag">Best for Families</span>
+        <h4>Family Twin</h4>
+        <p class="muted">Two cozy twins, extra sofa bed, kids’ welcome kit.</p>
+        <p><span class="price">₹3,999</span> / night</p>
+        <button class="btn book-now">Book this room</button>
+      </div>
+    </article>
+  </div>
+</section>
+
+
+<section id="amenities" class="section">
+  <h3>Amenities</h3>
+  <div class="amenities">
+    <div class="feature"><strong>24×7 Reception</strong><br><span class="muted">Express check-in, concierge assistance.</span></div>
+    <div class="feature"><strong>High-Speed Wi-Fi</strong><br><span class="muted">Reliable internet across property.</span></div>
+    <div class="feature"><strong>Complimentary Breakfast</strong><br><span class="muted">Hot buffet with local favorites.</span></div>
+    <div class="feature"><strong>Airport Pickup</strong><br><span class="muted">On-request, chargeable.</span></div>
+  </div>
+</section>
+
+
+<section id="reception" class="section">
+  <h3>Reception</h3>
+  <div class="split">
+    <img class="reception-img" src="https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=1600&q=80" alt="Hotel Reception Desk"/>
+    <div class="card">
+      <h4>Warm Welcome, Seamless Service</h4>
+      <p class="muted">Our reception team is ready round the clock to help with check-ins, travel tips, and anything you need to make your stay effortless.</p>
+      <ul>
+        <li>Express check-in/out</li>
+        <li>Local travel & cab assistance</li>
+        <li>Safety & hygiene first policy</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="booking" class="section">
+  <h3>Book Your Stay</h3>
+  <div class="booking-wrap">
+   
+    <form id="bookingForm" class="booking-card" autocomplete="on">
+      <h4>Reservation Details</h4>
+
+      <label for="roomType">Room Type</label>
+      <select id="roomType" required>
+        <option value="">Select a room</option>
+        <option>Deluxe King</option>
+        <option>Premium Suite</option>
+        <option>Family Twin</option>
+      </select>
+
+      <div class="inline-2">
+        <div>
+          <label for="checkin">Check-in</label>
+          <input type="date" id="checkin" required>
+        </div>
+        <div>
+          <label for="checkout">Check-out</label>
+          <input type="date" id="checkout" required>
+        </div>
+      </div>
+
+      <div class="inline-2">
+        <div>
+          <label for="guests">Guests</label>
+          <select id="guests" required>
+            <option value="">Select</option>
+            <option>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </div>
+        <div>
+          <label for="price">Price / night (₹)</label>
+          <input type="number" id="price" readonly placeholder="Auto-filled">
+        </div>
+      </div>
+
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="Your name" required>
+
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="you@example.com" required>
+
+      <label for="phone">Phone</label>
+      <input id="phone" type="tel" placeholder="+91 XXXXX XXXXX" required>
+
+      <label for="notes">Special Requests (optional)</label>
+      <textarea id="notes" rows="3" placeholder="E.g., high floor, late check-in"></textarea>
+
+      <button class="btn" type="submit">Confirm Booking</button>
+      <p class="muted" style="margin:8px 0 0;font-size:.9rem">You won’t be charged now. Pay at hotel.</p>
+    </form>
+
+   
+    <div id="mybookings" class="card">
+      <h4>My Bookings</h4>
+      <div id="bookingList" class="book-list"></div>
+      <button id="clearBookings" class="btn" style="margin-top:8px;background:#111">Clear All</button>
+    </div>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="wrap">
+    <div>
+      <h4 style="margin:0 0 10px;color:#fff">Grand Vista Hotels</h4>
+      <p class="muted" style="color:#bbb">Premium stays across major Indian cities. Clean rooms, smart prices and friendly service.</p>
+    </div>
+    <div>
+      <strong style="color:#fff">Explore</strong><br>
+      <a href="#rooms">Rooms</a><br><a href="#amenities">Amenities</a><br><a href="#booking">Book</a>
+    </div>
+    <div>
+      <strong style="color:#fff">Contact</strong><br>
+     hotelsibasai@gmail.com<br>
+      +91 9777069513<br>
+      24×7 Reception
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> . All rights reserved.</div>
+</footer>
+
+<script>
+ 
+  const priceMap = {
+    "Deluxe King": 3499,
+    "Premium Suite": 5499,
+    "Family Twin": 3999
+  };
+
+  const roomType = document.getElementById('roomType');
+  const priceInput = document.getElementById('price');
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingList = document.getElementById('bookingList');
+  const clearBtn = document.getElementById('clearBookings');
+
+ 
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+ 
+  const todayStr = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = todayStr;
+  document.getElementById('checkout').min = todayStr;
+
+ 
+  roomType.addEventListener('change', () => {
+    const type = roomType.value;
+    priceInput.value = type ? priceMap[type] : '';
+  });
+
+  
+  document.querySelectorAll('.book-now').forEach(btn => {
+    btn.addEventListener('click', e => {
+      const card = e.target.closest('.room');
+      const type = card.dataset.room;
+      roomType.value = type;
+      priceInput.value = priceMap[type] || '';
+      document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+    });
+  });
+
+  
+  function loadBookings(){
+    bookingList.innerHTML = '';
+    const data = JSON.parse(localStorage.getItem('gv_bookings') || '[]');
+    data.forEach((b, idx) => addBookingRow(b, idx));
+  }
+
+  function addBookingRow(b, idx){
+    const nights = dayDiff(b.checkin, b.checkout);
+    const total = nights * Number(b.price);
+    const div = document.createElement('div');
+    div.className = 'item';
+    div.innerHTML = `
+      <div>
+        <strong>${b.name}</strong> <small>• ${b.email}</small><br>
+        <small>${b.room} • ${b.guests} guest(s) • ${b.checkin} → ${b.checkout} (${nights} night${nights>1?'s':''})</small><br>
+        <span class="pill">₹${b.price}/night</span> <span class="pill">Total: ₹${total}</span>
+      </div>
+      <button class="btn" style="padding:8px 12px" data-idx="${idx}">Cancel</button>
+    `;
+    div.querySelector('button').addEventListener('click', (e)=>{
+      const i = Number(e.target.dataset.idx);
+      const arr = JSON.parse(localStorage.getItem('gv_bookings') || '[]');
+      arr.splice(i,1);
+      localStorage.setItem('gv_bookings', JSON.stringify(arr));
+      loadBookings();
+    });
+    bookingList.appendChild(div);
+  }
+
+  function dayDiff(a,b){
+    const d1 = new Date(a); const d2 = new Date(b);
+    return Math.max(1, Math.round((d2 - d1)/(1000*60*60*24)));
+  }
+
+  bookingForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+
+    const payload = {
+      room: roomType.value,
+      checkin: document.getElementById('checkin').value,
+      checkout: document.getElementById('checkout').value,
+      guests: document.getElementById('guests').value,
+      price: document.getElementById('price').value,
+      name: document.getElementById('name').value.trim(),
+      email: document.getElementById('email').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      notes: document.getElementById('notes').value.trim()
+    };
+
+    
+    for (const [k,v] of Object.entries(payload)){
+      if(['notes'].includes(k)) continue;
+      if(!v){ alert('Please fill all required fields.'); return; }
+    }
+
+    const inDate = new Date(payload.checkin);
+    const outDate = new Date(payload.checkout);
+    if(outDate <= inDate){ alert('Check-out must be after Check-in.'); return; }
+
+  
+    if(!/^\S+@\S+\.\S+$/.test(payload.email)){ alert('Enter a valid email.'); return; }
+    if(!/^\+?\d[\d\s-]{9,}$/.test(payload.phone)){ alert('Enter a valid phone number.'); return; }
+    const arr = JSON.parse(localStorage.getItem('gv_bookings') || '[]');
+    arr.push(payload);
+    localStorage.setItem('gv_bookings', JSON.stringify(arr));
+
+   
+    bookingForm.reset();
+    priceInput.value='';
+    alert('Booking added! Check “My Bookings”.');
+    loadBookings();
+  });
+
+  clearBtn.addEventListener('click', ()=>{
+    if(confirm('Clear all bookings?')){
+      localStorage.removeItem('gv_bookings');
+      loadBookings();
+    }
+  });
+
+  loadBookings();
+</script>
+</body>
+</html>
